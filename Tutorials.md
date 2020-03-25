@@ -5,7 +5,8 @@
 >For this example we focus on `Engine::Layer::OnUpdate`.
 
 ```c++
-class ExampleLayer: public Engine::Layer
+class ExampleLayer
+  : public Engine::Layer
 {
   public:
     ExampleLayer():Layer("Example"){}
@@ -14,13 +15,16 @@ class ExampleLayer: public Engine::Layer
 ```
 - add camera controller
 ```c++
-class ExampleLayer: public Engine::Layer
+class ExampleLayer
+  : public Engine::Layer
 {
-  public:
-    ExampleLayer():Layer("Example"){}
-    void OnUpdate(Engine::Timestep ts) override;
-  private:
-    Engine::CameraController cameraLayer;
+public:
+  ExampleLayer()
+    : Layer("Example")
+  { }
+  void OnUpdate(Engine::Timestep ts) override;
+private:
+  Engine::CameraController cameraLayer;
 };
 ```
 
@@ -50,19 +54,20 @@ Use `W`, `A`, `S`, `D` to navigate
 
 - extend `ExampleLayer` with Mesh instances
 ```c++
-class ExampleLayer: public Engine::Layer
+class ExampleLayer
+  : public Engine::Layer
 {
-  public:
-    ExampleLayer();
-    void OnUpdate(Engine::Timestep ts) override;
-  private:
-    Engine::CameraController cameraLayer;
-    std::vector<Engine::Ref<Engine::Mesh>> models;
-    Engine::Ref<Engine::Mesh> mesh;
-
+public:
+  ExampleLayer();
+  void OnUpdate(Engine::Timestep ts) override;
+private:
+  Engine::CameraController cameraLayer;
+  std::vector<Engine::Ref<Engine::Mesh>> models;
+  Engine::Ref<Engine::Mesh> mesh;
 };
+
 ExampleLayer::ExampleLayer()
-:Layer("Example")
+  : Layer("Example")
 {
     mesh = Engine::Mesh::Create("sandbox/assets/models/Example.obj",
                                 "sandbox/assets/shaders/Example.glsl");
@@ -77,17 +82,18 @@ ExampleLayer::ExampleLayer()
 ...
 void ExampleLayer::OnUpdate(Engine::Timestep ts) override 
 {
-    Engine::Renderer::BeginScene(cameraLayer.GetCamera());
-    Engine::RenderCommand::SetClearColor({ 0.1f, 0.1f, 0.1f, 1});
-    Engine::RenderCommand::Clear();
+  Engine::Renderer::BeginScene(cameraLayer.GetCamera());
+  Engine::RenderCommand::SetClearColor({ 0.1f, 0.1f, 0.1f, 1});
+  Engine::RenderCommand::Clear();
 
-    mesh->OnUpdate(ts);
-    for(const auto& obj : models){
-        obj->OnUpdate(ts);
-    }
+  mesh->OnUpdate(ts);
+  for(const auto& obj : models)
+  {
+    obj->OnUpdate(ts);
+  }
 
-    cameraLayer.OnUpdate(ts);
-    Engine::Renderer::EndScene();
+  cameraLayer.OnUpdate(ts);
+  Engine::Renderer::EndScene();
 }
 ...
 ```
