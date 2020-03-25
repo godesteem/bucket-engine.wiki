@@ -12,7 +12,7 @@ class ExampleLayer: public Engine::Layer
     void OnUpdate(Engine::Timestep ts) override {}
 };
 ```
-- add camera layer
+- add camera controller
 ```c++
 class ExampleLayer: public Engine::Layer
 {
