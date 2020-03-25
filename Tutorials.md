@@ -8,9 +8,9 @@
 class ExampleLayer
   : public Engine::Layer
 {
-  public:
-    ExampleLayer():Layer("Example"){}
-    void OnUpdate(Engine::Timestep ts) override {}
+public:
+  ExampleLayer():Layer("Example"){}
+  void OnUpdate(Engine::Timestep ts) override {}
 };
 ```
 - add camera controller
@@ -34,12 +34,12 @@ private:
 ...
 void ExampleLayer::OnUpdate(Engine::Timestep ts) override 
 {
-    Engine::Renderer::BeginScene(cameraLayer.GetCamera());
-    Engine::RenderCommand::SetClearColor({ 0.1f, 0.1f, 0.1f, 1});
-    Engine::RenderCommand::Clear();
-    // TODO: Your render here
-    cameraLayer.OnUpdate(ts);
-    Engine::Renderer::EndScene();
+  Engine::Renderer::BeginScene(cameraLayer.GetCamera());
+  Engine::RenderCommand::SetClearColor({ 0.1f, 0.1f, 0.1f, 1});
+  Engine::RenderCommand::Clear();
+  // TODO: Your render here
+  cameraLayer.OnUpdate(ts);
+  Engine::Renderer::EndScene();
 }
 ...
 ```
@@ -69,10 +69,10 @@ private:
 ExampleLayer::ExampleLayer()
   : Layer("Example")
 {
-    mesh = Engine::Mesh::Create("sandbox/assets/models/Example.obj",
-                                "sandbox/assets/shaders/Example.glsl");
-    models.push_back(Engine::Mesh::Create("sandbox/assets/models/Light.obj",
-                                          "sandbox/assets/shaders/Light.glsl"));
+  mesh = Engine::Mesh::Create("sandbox/assets/models/Example.obj",
+                              "sandbox/assets/shaders/Example.glsl");
+  models.push_back(Engine::Mesh::Create("sandbox/assets/models/Light.obj",
+                                        "sandbox/assets/shaders/Light.glsl"));
 }
 ...
 ```
